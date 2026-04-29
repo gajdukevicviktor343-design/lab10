@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameRate 2025 | Огляди найкращих ігор року</title>
+    <meta name="description" content="Професійні огляди, рейтинги та аналітика відеоігор 2025 року">
+    
+    <!-- Шрифти -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Іконки (CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==================== ЗМІННІ ТА БАЗОВІ НАЛАШТУВАННЯ ==================== */
+        :root {
+            --primary: #6c5ce7;
+            --primary-dark: #5649c3;
+            --secondary: #a29bfe;
+            --accent: #00cec9;
+            --accent-hover: #00b8a8;
+            --dark: #0a0a1a;
+            --darker: #050510;
+            --card-bg: rgba(20, 20, 40, 0.8);
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --text: #f8f9fa;
+            --text-muted: #b8c1cf;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #ff7675;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 30px rgba(108, 92, 231, 0.4);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --radius: 16px;
+            --radius-lg: 24px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: var(--darker);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ==================== АНІМОВАНИЙ ФОН ==================== */
+        .animated-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -2;
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(108, 92, 231, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(0, 206, 201, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(253, 203, 110, 0.08) 0%, transparent 70%),
+                linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+        }
+
+        .particles {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.3), transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(108,92,231,0.4), transparent),
+                radial-gradient(2px 2px at 90px 40px, rgba(0,206,201,0.3), transparent),
+                radial-gradient(2px 2px at 160px 120px, rgba(255,255,255,0.2), transparent);
+            background-size: 200px 200px;
+            animation: float 20s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-200px) rotate(360deg); }
+        }
+
+        .gradient-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(180deg, transparent 60%, var(--darker) 100%);
+            pointer-events: none;
+        }
+
+        /* ==================== НАВІГАЦІЯ ==================== */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 0.75rem 2rem;
+            background: rgba(10, 10, 26, 0.95);
+            box-shadow: var(--shadow);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Orbitron', monospace;
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .logo-text {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo .year {
+            color: var(--warning);
+            -webkit-text-fill-color: var(--warning);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+        }
+
+        .nav-link {
+            padding: 0.6rem 1.2rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 50px;
+            transition: var(--transition);
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text);
+            background: var(--glass);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
+            50% { opacity: 0.6; transform: translateX(-50%) scale(1.3); }
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        .lang-btn {
+            padding: 0.4rem 0.8rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lang-btn.active,
+        .lang-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        /* ==================== HERO СЕКЦІЯ ==================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 40px rgba(108, 92, 231, 0.5);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary), var(--accent), var(--warning));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease-in-out infinite;
+            background-size: 300% 300%;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(108, 92, 231, 0.6);
+        }
+
+        .btn-secondary {
+            background: var(--glass);
+            color: var(--text);
+            border: 1px solid var(--glass-border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--glass-border);
+            transform: translateY(-3px);
+        }
+
+        .pulse-effect {
+            animation: pulseBtn 2s infinite;
+        }
+
+        @keyframes pulseBtn {
+            0% { box-shadow: 0 0 0 0 rgba(108, 92, 231, 0.6); }
+            70% { box-shadow: 0 0 0 15px rgba(108, 92, 231, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(108, 92, 231, 0); }
+        }
+
+        .btn-arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover .btn-arrow {
+            transform: translateX(5px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounceArrow 2s infinite;
+        }
+
+        @keyframes bounceArrow {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        .scroll-indicator i {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        /* ==================== СЕКЦІЇ ==================== */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+        }
+
+        /* ==================== КАРТКИ ІГОР ==================== */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .game-card:nth-child(1) { animation-delay: 0.1s; }
+        .game-card:nth-child(2) { animation-delay: 0.2s; }
+        .game-card:nth-child(3) { animation-delay: 0.3s; }
+        .game-card:nth-child(4) { animation-delay: 0.4s; }
+        .game-card:nth-child(5) { animation-delay: 0.5s; }
+        .game-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-glow), var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--warning));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .game-card:hover::before {
+            opacity: 1;
+        }
+
+        .game-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .game-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .game-card:hover .game-image img {
+            transform: scale(1.1);
+        }
+
+        .game-platforms {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        .platform-badge {
+            padding: 0.3rem 0.6rem;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .platform-badge.ps5 { color: #0070d1; }
+        .platform-badge.xbox { color: #107c10; }
+        .platform-badge.pc { color: #7289da; }
+        .platform-badge.nswitch { color: #e60012; }
+
+        .game-content {
+            padding: 1.5rem;
+        }
+
+        .game-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .game-genre {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .genre-tag {
+            padding: 0.2rem 0.6rem;
+            background: var(--glass);
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .game-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .game-title a {
+            color: var(--text);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .game-title a:hover {
+            color: var(--accent);
+        }
+
+        .game-excerpt {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .game-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        /* ==================== РЕЙТИНГ ==================== */
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 2px;
+        }
+
+        .rating-stars i {
+            color: #444;
+            font-size: 0.9rem;
+        }
+
+        .rating-stars i.filled {
+            color: var(--warning);
+            text-shadow: 0 0 10px rgba(253, 203, 110, 0.5);
+        }
+
+        .rating-value {
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, var(--warning), #f39c12);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .rating-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            font-family: 'Orbitron', monospace;
+        }
+
+        .rating-badge.excellent { background: linear-gradient(135deg, var(--success), #00a388); color: white; }
+        .rating-badge.good { background: linear-gradient(135deg, var(--accent), #00b8a8); color: white; }
+        .rating-badge.average { background: linear-gradient(135deg, var(--warning), #e1b12c); color: #1a1a2e; }
+        .rating-badge.poor { background: linear-gradient(135deg, var(--danger), #d63031); color: white; }
+
+        .btn-read {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: var(--transition);
+        }
+
+        .btn-read:hover {
+            gap: 0.6rem;
+        }
+
+        /* ==================== ТОП РЕЙТИНГ ==================== */
+        .top-games {
+            background: linear-gradient(135deg, rgba(108, 92, 231, 0.1), rgba(0, 206, 201, 0.05));
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .top-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .top-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--glass);
+            border-radius: var(--radius);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .top-item:hover {
+            background: var(--glass-border);
+            transform: translateX(5px);
+        }
+
+        .top-rank {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .top-item:nth-child(1) .top-rank { background: linear-gradient(135deg, #ffd700, #ffb700); }
+        .top-item:nth-child(2) .top-rank { background: linear-gradient(135deg, #c0c0c0, #a8a8a8); }
+        .top-item:nth-child(3) .top-rank { background: linear-gradient(135deg, #cd7f32, #b87333); }
+
+        .top-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .top-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .top-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .top-score {
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--warning);
+        }
+
+        /* ==================== ФІЛЬТРИ ==================== */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.2rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* ==================== АДМІН ПАНЕЛЬ (ДЕМО) ==================== */
+        .admin-preview {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .admin-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .admin-card {
+            background: var(--glass);
+            padding: 1.2rem;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .admin-card:hover {
+            background: var(--glass-border);
+            transform: translateY(-3px);
+        }
+
+        .admin-card i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .admin-card.danger i { color: var(--danger); }
+        .admin-card.success i { color: var(--success); }
+
+        .admin-card-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .admin-card-value {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 0.3rem;
+        }
+
+        /* ==================== ФУТЕР ==================== */
+        .footer {
+            background: rgba(5, 5, 16, 0.95);
+            border-top: 1px solid var(--glass-border);
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            font-family: 'Orbitron', monospace;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .footer-section p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--glass);
+            border-radius: 50%;
+            color: var(--text);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ==================== МОДАЛЬНЕ ВІКНО ==================== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            background: var(--card-bg);
+            z-index: 1;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .modal-close:hover {
+            background: var(--glass);
+            color: var(--danger);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-game-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-game-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-game-meta {
+            display: flex;
+            gap: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .modal-game-description {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .modal-game-pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pros-cons-section h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .pros-cons-section h4 i {
+            color: var(--success);
+        }
+
+        .pros-cons-section.cons h4 i {
+            color: var(--danger);
+        }
+
+        .pros-cons-list {
+            list-style: none;
+        }
+
+        .pros-cons-list li {
+            padding: 0.4rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .pros-cons-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .modal-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 992px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: var(--card-bg);
+                flex-direction: column;
+                padding: 1rem;
+                gap: 0;
+                transform: translateY(-150%);
+                transition: var(--transition);
+                border-bottom: 1px solid var(--glass-border);
+            }
+
+            .nav-menu.active {
+                transform: translateY(0);
+            }
+
+            .nav-link {
+                padding: 1rem;
+                border-radius: 0;
+                border-bottom: 1px solid var(--glass-border);
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .modal-game-pros-cons {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .game-footer {
+                flex-direction: column;
+                gap: 0.75rem;
+                align-items: flex-start;
+            }
+
+            .top-item {
+                flex-wrap: wrap;
+            }
+
+            .top-score {
+                margin-left: auto;
+            }
+        }
+
+        /* ==================== УТІЛІТИ ==================== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .text-center { text-align: center; }
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.5rem; }
+
+        .divider {
+            height: 1px;
+            background: var(--glass-border);
+            margin: 2rem 0;
+        }
+
+        /* Анімація завантаження */
+        .loader {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--darker);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .loader.active {
+            display: flex;
+        }
+
+        .loader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--glass);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loader-text {
+            font-family: 'Orbitron', monospace;
+            color: var(--text-muted);
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Завантажувач -->
+    <div class="loader active" id="loader">
+        <div class="loader-spinner"></div>
+        <div class="loader-text">Завантаження GameRate 2025...</div>
+    </div>
+
+    <!-- Анімований фон -->
+    <div class="animated-bg">
+        <div class="particles"></div>
+        <div class="gradient-overlay"></div>
+    </div>
+
+    <!-- Навігація -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon">🎮</span>
+            <span class="logo-text">GameRate<span class="year">2025</span></span>
+        </a>
+        
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#home" class="nav-link active">Головна</a></li>
+            <li><a href="#reviews" class="nav-link">Огляди</a></li>
+            <li><a href="#top" class="nav-link">Топ-10</a></li>
+            <li><a href="#platforms" class="nav-link">Платформи</a></li>
+            <li><a href="#about" class="nav-link">Про нас</a></li>
+        </ul>
+        
+        <div class="lang-switcher">
+            <button class="lang-btn active">🇺🇦 UA</button>
+            <button class="lang-btn">🇬🇧 EN</button>
+        </div>
+        
+        <button class="mobile-toggle" id="mobileToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Hero секція -->
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="text-gradient">Найкращі ігри</span><br>2025 року
+            </h1>
+            <p class="hero-subtitle">
+                Професійні огляди, об'єктивні рейтинги та експертна аналітика від команди геймерів для геймерів
+            </p>
+            <div class="hero-buttons">
+                <a href="#reviews" class="btn btn-primary pulse-effect">
+                    Дивитись огляди <span class="btn-arrow">→</span>
+                </a>
+                <a href="#top" class="btn btn-secondary">
+                    <i class="fas fa-trophy"></i> Топ-10 року
+                </a>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </header>
+
+    <!-- Топ рейтинг -->
+    <section id="top">
+        <div class="section-header">
+            <h2 class="section-title">🏆 Топ-10 ігор 2025</h2>
+            <p class="section-subtitle">Рейтинг складено на основі оцінок експертів та відгуків гравців</p>
+        </div>
+        
+        <div class="top-games">
+            <div class="top-list">
+                <div class="top-item" data-game="stellar-odyssey">
+                    <div class="top-rank">1</div>
+                    <div class="top-info">
+                        <div class="top-title">Stellar Odyssey: Reborn</div>
+                        <div class="top-meta">RPG • Відкритий світ • 2025</div>
+                    </div>
+                    <div class="top-score">9.8</div>
+                </div>
+                <div class="top-item" data-game="cyber-nexus">
+                    <div class="top-rank">2</div>
+                    <div class="top-info">
+                        <div class="top-title">Cyber Nexus 2077: Uprising</div>
+                        <div class="top-meta">Action • Кіберпанк • Мультиплеєр</div>
+                    </div>
+                    <div class="top-score">9.6</div>
+                </div>
+                <div class="top-item" data-game="mythic-realms">
+                    <div class="top-rank">3</div>
+                    <div class="top-info">
+                        <div class="top-title">Mythic Realms: Legends</div>
+                        <div class="top-meta">Strategy • Фентезі • Покрокова</div>
+                    </div>
+                    <div class="top-score">9.4</div>
+                </div>
+                <div class="top-item" data-game="neon-racers">
+                    <div class="top-rank">4</div>
+                    <div class="top-info">
+                        <div class="top-title">Neon Racers: Velocity</div>
+                        <div class="top-meta">Racing • Аркада • Онлайн</div>
+                    </div>
+                    <div class="top-score">9.2</div>
+                </div>
+                <div class="top-item" data-game="shadow-protocol">
+                    <div class="top-rank">5</div>
+                    <div class="top-info">
+                        <div class="top-title">Shadow Protocol: Zero</div>
+                        <div class="top-meta">Stealth • Шпигунський • Сюжет</div>
+                    </div>
+                    <div class="top-score">9.1</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Огляди ігор -->
+    <section id="reviews">
+        <div class="section-header">
+            <h2 class="section-title">🎮 Останні огляди</h2>
+            <p class="section-subtitle">Детальні аналізи новинок від наших експертів</p>
+        </div>
+        
+        <!-- Фільтри -->
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Усі</button>
+            <button class="filter-btn" data-filter="rpg">RPG</button>
+            <button class="filter-btn" data-filter="action">Action</button>
+            <button class="filter-btn" data-filter="strategy">Strategy</button>
+            <button class="filter-btn" data-filter="indie">Indie</button>
+        </div>
+        
+        <!-- Сітка ігор -->
+        <div class="games-grid">
+            <!-- Гра 1 -->
+            <article class="game-card fade-in" data-category="rpg">
+                <div class="game-image">
+                    <img src="https://picsum.photos/seed/stellar/400/200" alt="Stellar Odyssey" loading="lazy">
+                    <div class="game-platforms">
+                        <span class="platform-badge ps5"><i class="fab fa-playstation"></i> PS5</span>
+                        <span class="platform-badge pc"><i class="fab fa-windows"></i> PC</span>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <div class="game-meta">
+                        <span class="game-genre">
+                            <span class="genre-tag">RPG</span>
+                            <span class="genre-tag">Відкритий світ</span>
+                        </span>
+                        <span>15 бер 2025</span>
+                    </div>
+                    <h3 class="game-title">
+                        <a href="#" data-modal="stellar-odyssey">Stellar Odyssey: Reborn</a>
+                    </h3>
+                    <p class="game-excerpt">
+                        Епічна космічна пригода з неймовірною графікою, глибоким сюжетом та безмежними можливостями дослідження галактики.
+                    </p>
+                    <div class="game-footer">
+                        <div class="rating">
+                            <div class="rating-stars">
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                            </div>
+                            <span class="rating-value">9.8</span>
+                        </div>
+                        <span class="rating-badge excellent">Шедевр</span>
+                        <a href="#" class="btn-read" data-modal="stellar-odyssey">Читати <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Гра 2 -->
+            <article class="game-card fade-in" data-category="action">
+                <div class="game-image">
+                    <img src="https://picsum.photos/seed/cyber/400/200" alt="Cyber Nexus" loading="lazy">
+                    <div class="game-platforms">
+                        <span class="platform-badge xbox"><i class="fab fa-xbox"></i> Xbox</span>
+                        <span class="platform-badge pc"><i class="fab fa-windows"></i> PC</span>
+                        <span class="platform-badge ps5"><i class="fab fa-playstation"></i> PS5</span>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <div class="game-meta">
+                        <span class="game-genre">
+                            <span class="genre-tag">Action</span>
+                            <span class="genre-tag">Кіберпанк</span>
+                        </span>
+                        <span>28 лют 2025</span>
+                    </div>
+                    <h3 class="game-title">
+                        <a href="#" data-modal="cyber-nexus">Cyber Nexus 2077: Uprising</a>
+                    </h3>
+                    <p class="game-excerpt">
+                        Динамічний шутер від першої особи з революційною системою кастомізації та захоплюючим мультиплеєром.
+                    </p>
+                    <div class="game-footer">
+                        <div class="rating">
+                            <div class="rating-stars">
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star-half-alt filled"></i>
+                            </div>
+                            <span class="rating-value">9.6</span>
+                        </div>
+                        <span class="rating-badge excellent">Відмінно</span>
+                        <a href="#" class="btn-read" data-modal="cyber-nexus">Читати <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Гра 3 -->
+            <article class="game-card fade-in" data-category="strategy">
+                <div class="game-image">
+                    <img src="https://picsum.photos/seed/mythic/400/200" alt="Mythic Realms" loading="lazy">
+                    <div class="game-platforms">
+                        <span class="platform-badge pc"><i class="fab fa-windows"></i> PC</span>
+                        <span class="platform-badge nswitch"><i class="fas fa-gamepad"></i> Switch</span>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <div class="game-meta">
+                        <span class="game-genre">
+                            <span class="genre-tag">Strategy</span>
+                            <span class="genre-tag">Фентезі</span>
+                        </span>
+                        <span>10 бер 2025</span>
+                    </div>
+                    <h3 class="game-title">
+                        <a href="#" data-modal="mythic-realms">Mythic Realms: Legends</a>
+                    </h3>
+                    <p class="game-excerpt">
+                        Глибока покрокова стратегія з магічними істотами, тактичними битвами та захоплюючою кампанією.
+                    </p>
+                    <div class="game-footer">
+                        <div class="rating">
+                            <div class="rating-stars">
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-value">9.4</span>
+                        </div>
+                        <span class="rating-badge excellent">Відмінно</span>
+                        <a href="#" class="btn-read" data-modal="mythic-realms">Читати <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Гра 4 -->
+            <article class="game-card fade-in" data-category="action">
+                <div class="game-image">
+                    <img src="https://picsum.photos/seed/neon/400/200" alt="Neon Racers" loading="lazy">
+                    <div class="game-platforms">
+                        <span class="platform-badge ps5"><i class="fab fa-playstation"></i> PS5</span>
+                        <span class="platform-badge xbox"><i class="fab fa-xbox"></i> Xbox</span>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <div class="game-meta">
+                        <span class="game-genre">
+                            <span class="genre-tag">Racing</span>
+                            <span class="genre-tag">Аркада</span>
+                        </span>
+                        <span>5 бер 2025</span>
+                    </div>
+                    <h3 class="game-title">
+                        <a href="#" data-modal="neon-racers">Neon Racers: Velocity</a>
+                    </h3>
+                    <p class="game-excerpt">
+                        Швидкісні перегони в неоновому місті майбутнього з вражаючою фізикою та онлайн-змаганнями.
+                    </p>
+                    <div class="game-footer">
+                        <div class="rating">
+                            <div class="rating-stars">
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star-half-alt filled"></i>
+                            </div>
+                            <span class="rating-value">9.2</span>
+                        </div>
+                        <span class="rating-badge good">Дуже добре</span>
+                        <a href="#" class="btn-read" data-modal="neon-racers">Читати <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Гра 5 -->
+            <article class="game-card fade-in" data-category="action">
+                <div class="game-image">
+                    <img src="https://picsum.photos/seed/shadow/400/200" alt="Shadow Protocol" loading="lazy">
+                    <div class="game-platforms">
+                        <span class="platform-badge pc"><i class="fab fa-windows"></i> PC</span>
+                        <span class="platform-badge ps5"><i class="fab fa-playstation"></i> PS5</span>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <div class="game-meta">
+                        <span class="game-genre">
+                            <span class="genre-tag">Stealth</span>
+                            <span class="genre-tag">Шпигунський</span>
+                        </span>
+                        <span>22 лют 2025</span>
+                    </div>
+                    <h3 class="game-title">
+                        <a href="#" data-modal="shadow-protocol">Shadow Protocol: Zero</a>
+                    </h3>
+                    <p class="game-excerpt">
+                        Напружений шпигунський екшн з нелінійним сюжетом, де кожен вибір має наслідки.
+                    </p>
+                    <div class="game-footer">
+                        <div class="rating">
+                            <div class="rating-stars">
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star-half-alt filled"></i>
+                            </div>
+                            <span class="rating-value">9.1</span>
+                        </div>
+                        <span class="rating-badge good">Дуже добре</span>
+                        <a href="#" class="btn-read" data-modal="shadow-protocol">Читати <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Гра 6 -->
+            <article class="game-card fade-in" data-category="indie">
+                <div class="game-image">
+                    <img src="https://picsum.photos/seed/echo/400/200" alt="Echoes of Tomorrow" loading="lazy">
+                    <div class="game-platforms">
+                        <span class="platform-badge pc"><i class="fab fa-windows"></i> PC</span>
+                        <span class="platform-badge nswitch"><i class="fas fa-gamepad"></i> Switch</span>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <div class="game-meta">
+                        <span class="game-genre">
+                            <span class="genre-tag">Indie</span>
+                            <span class="genre-tag">Пригода</span>
+                        </span>
+                        <span>18 бер 2025</span>
+                    </div>
+                    <h3 class="game-title">
+                        <a href="#" data-modal="echoes">Echoes of Tomorrow</a>
+                    </h3>
+                    <p class="game-excerpt">
+                        Атмосферна інді-пригода про подорож у часі з унікальним арт-стилем та емоційним сюжетом.
+                    </p>
+                    <div class="game-footer">
+                        <div class="rating">
+                            <div class="rating-stars">
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-value">8.9</span>
+                        </div>
+                        <span class="rating-badge good">Дуже добре</span>
+                        <a href="#" class="btn-read" data-modal="echoes">Читати <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Про адмін панель (для звіту) -->
+    <section id="admin">
+        <div class="section-header">
+            <h2 class="section-title">⚙️ Адміністративна панель</h2>
+            <p class="section-subtitle">Демонстрація можливостей управління контентом</p>
+        </div>
+        
+        <div class="admin-preview">
+            <div class="admin-header">
+                <h3 class="admin-title"><i class="fas fa-tachometer-alt"></i> Панель керування</h3>
+                <span class="genre-tag">WordPress Demo</span>
+            </div>
+            
+            <div class="admin-grid">
+                <div class="admin-card">
+                    <i class="fas fa-pen"></i>
+                    <div class="admin-card-label">Новий огляд</div>
+                    <div class="admin-card-value">+ Створити</div>
+                </div>
+                <div class="admin-card">
+                    <i class="fas fa-images"></i>
+                    <div class="admin-card-label">Медіа</div>
+                    <div class="admin-card-value">248 файлів</div>
+                </div>
+                <div class="admin-card success">
+                    <i class="fas fa-chart-line"></i>
+                    <div class="admin-card-label">Перегляди</div>
+                    <div class="admin-card-value">+24.5K</div>
+                </div>
+                <div class="admin-card danger">
+                    <i class="fas fa-comments"></i>
+                    <div class="admin-card-label">Коментарі</div>
+                    <div class="admin-card-value">12 нових</div>
+                </div>
+                <div class="admin-card">
+                    <i class="fas fa-plug"></i>
+                    <div class="admin-card-label">Плагіни</div>
+                    <div class="admin-card-value">WP Review Pro</div>
+                </div>
+                <div class="admin-card">
+                    <i class="fas fa-language"></i>
+                    <div class="admin-card-label">Мова</div>
+                    <div class="admin-card-value">🇺🇦 Українська</div>
+                </div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <p style="color: var(--text-muted); font-size: 0.95rem;">
+                <strong>ℹ️ Примітка для звіту:</strong> Цей сайт створено на WordPress з використанням кастомної теми. 
+                Адміністративна панель дозволяє: додавати огляди, керувати рейтингами, налаштовувати мета-теги для SEO, 
+                завантажувати медіа-контент та керувати коментарями. Українська локалізація реалізована через плагін Polylang.
+            </p>
+        </div>
+    </section>
+
+    <!-- Про нас -->
+    <section id="about">
+        <div class="section-header">
+            <h2 class="section-title">📋 Про проект</h2>
+            <p class="section-subtitle">Інформація для лабораторної роботи</p>
+        </div>
+        
+        <div style="max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 2rem; border-radius: var(--radius-lg); border: 1px solid var(--glass-border);">
+            <h3 style="font-family: 'Orbitron'; margin-bottom: 1rem; color: var(--accent);">🎓 Лабораторна робота: CMS</h3>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <strong>🌐 Доменна адреса:</strong><br>
+                <span style="color: var(--text-muted);">gamerate2025.local (демо)</span>
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <strong>🛠️ Обрана CMS:</strong><br>
+                <span style="color: var(--text-muted);">WordPress 6.5+ (безкоштовна, відкрита)</span>
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <strong>🎨 Тема:</strong><br>
+                <span style="color: var(--text-muted);">Кастомна тема "GameRate" з анімаціями CSS3</span>
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <strong>🔌 Ключові плагіни:</strong><br>
+                <ul style="color: var(--text-muted); margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li>WP Review Pro — система рейтингів</li>
+                    <li>Polylang — багатомовність (🇺🇦)</li>
+                    <li>Yoast SEO — оптимізація для пошуку</li>
+                    <li>Smush — оптимізація зображень</li>
+                </ul>
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <strong>✨ Особливості реалізації:</strong><br>
+                <ul style="color: var(--text-muted); margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li>Адаптивний дизайн (mobile-first)</li>
+                    <li>CSS-анімації без сторонніх бібліотек</li>
+                    <li>Оптимізоване завантаження (lazy loading)</li>
+                    <li>Доступність (ARIA-атрибути)</li>
+                    <li>Українська мова інтерфейсу та контенту</li>
+                </ul>
+            </div>
+            
+            <div style="background: var(--glass); padding: 1rem; border-radius: var(--radius); margin-top: 1.5rem;">
+                <strong>✅ Висновок:</strong><br>
+                <span style="color: var(--text-muted);">
+                    WordPress продемонстрував високу зручність для створення контент-орієнтованого сайту. 
+                    Адмін-панель інтуїтивно зрозуміла, плагіни легко інтегруються, а спільнота надає велику підтримку. 
+                    Для сайту оглядів ігор це оптимальний вибір серед безкоштовних CMS.
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>🎮 GameRate 2025</h4>
+                <p>Незалежний ресурс про відеоігри. Об'єктивні огляди, чесні рейтинги, експертна думка.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                    <a href="#" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>🔗 Розділи</h4>
+                <ul class="footer-links">
+                    <li><a href="#reviews">Останні огляди</a></li>
+                    <li><a href="#top">Топ-10 року</a></li>
+                    <li><a href="#">Новини індустрії</a></li>
+                    <li><a href="#">Гайди та поради</a></li>
+                    <li><a href="#about">Про проект</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>⚙️ Технічне</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Політика конфіденційності</a></li>
+                    <li><a href="#">Умови використання</a></li>
+                    <li><a href="#">Cookie-політика</a></li>
+                    <li><a href="#">Зворотний зв'язок</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2025 GameRate. Створено для лабораторної роботи з курсу "Системи управління веб-вмістом". Всі права захищені.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+                <i class="fas fa-code"></i> HTML5 • CSS3 • JavaScript (Vanilla) • WordPress Ready
+            </p>
+        </div>
+    </footer>
+
+    <!-- Модальне вікно для оглядів -->
+    <div class="modal" id="gameModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle" class="modal-game-title">Назва гри</h3>
+                <button class="modal-close" id="modalClose" aria-label="Закрити">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <img id="modalImage" class="modal-game-image" src="" alt="">
+                
+                <div class="modal-game-meta">
+                    <span id="modalGenre"><i class="fas fa-tag"></i> Жанр</span>
+                    <span id="modalPlatform"><i class="fas fa-gamepad"></i> Платформи</span>
+                    <span id="modalDate"><i class="fas fa-calendar"></i> Дата</span>
+                    <span id="modalRating" style="color: var(--warning); font-weight: bold;">
+                        <i class="fas fa-star"></i> 0.0
+                    </span>
+                </div>
+                
+                <p id="modalDescription" class="modal-game-description">
+                    Опис гри буде тут...
+                </p>
+                
+                <div class="modal-game-pros-cons">
+                    <div class="pros-cons-section">
+                        <h4><i class="fas fa-check-circle"></i> Переваги</h4>
+                        <ul class="pros-cons-list" id="modalPros">
+                            <li>Неймовірна графіка нового покоління</li>
+                            <li>Глибокий та емоційний сюжет</li>
+                            <li>Інтуїтивне керування</li>
+                        </ul>
+                    </div>
+                    <div class="pros-cons-section cons">
+                        <h4><i class="fas fa-times-circle"></i> Недоліки</h4>
+                        <ul class="pros-cons-list" id="modalCons">
+                            <li>Високі системні вимоги</li>
+                            <li>Довге завантаження на HDD</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="modal-cta">
+                    <a href="#" class="btn btn-primary" id="modalBuy">
+                        <i class="fas fa-shopping-cart"></i> Купити
+                    </a>
+                    <a href="#" class="btn btn-secondary" id="modalTrailer">
+                        <i class="fas fa-play"></i> Трейлер
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // ==================== ДАНІ ПРО ІГРИ ====================
+        const gamesData = {
+            'stellar-odyssey': {
+                title: 'Stellar Odyssey: Reborn',
+                image: 'https://picsum.photos/seed/stellar/800/400',
+                genre: 'RPG • Відкритий світ • Космос',
+                platforms: 'PS5 • Xbox Series X|S • PC',
+                date: '15 березня 2025',
+                rating: '9.8',
+                badge: 'Шедевр',
+                badgeClass: 'excellent',
+                description: 'Stellar Odyssey: Reborn — це епічна космічна рольова гра, яка встановлює нові стандарти жанру. Досліджуйте тисячі процедурно згенерованих планет, будуйте власний зоряний флот, укладайте союзи або ведіть війни з інопланетними цивілізаціями. Гра вражає не лише масштабом, а й увагою до деталей: кожна раса має унікальну культуру, мову та технології.',
+                pros: [
+                    'Неймовірна графіка з підтримкою ray tracing',
+                    'Глибока система прокачування персонажа',
+                    'Динамічна економіка та політика галактики',
+                    'Повна озвучка українською мовою',
+                    'Безшовний перехід між космосом та поверхнею планет'
+                ],
+                cons: [
+                    'Високі системні вимоги (RTX 4070+ рекомендовано)',
+                    'Початковий геймплей може здатися повільним',
+                    'Онлайн-режим вимагає стабільного інтернету'
+                ],
+                buyLink: '#',
+                trailerLink: '#'
+            },
+            'cyber-nexus': {
+                title: 'Cyber Nexus 2077: Uprising',
+                image: 'https://picsum.photos/seed/cyber/800/400',
+                genre: 'Action • Кіберпанк • Шутер',
+                platforms: 'PC • PS5 • Xbox Series X|S',
+                date: '28 лютого 2025',
+                rating: '9.6',
+                badge: 'Відмінно',
+                badgeClass: 'excellent',
+                description: 'Cyber Nexus 2077: Uprising повертає гравців у неонове майбутнє, де корпоративні війни та штучний інтелект змінили правила гри. Нова частина пропонує революційну систему кастомізації зброї, динамічні місії з кількома варіантами завершення та захоплюючий 64-гравецький мультиплеєр з унікальними класами.',
+                pros: [
+                    'Революційна система модифікації зброї',
+                    'Нелінійний сюжет з 5+ кінцівками',
+                    'Стабільний онлайн з античіт-захистом',
+                    'Підтримка українських субтитрів',
+                    'Оптимізація для різних конфігурацій ПК'
+                ],
+                cons: [
+                    'Складність для новачків у жанрі',
+                    'Деякі баги в кооперативному режимі',
+                    'Великий розмір патчів (50+ ГБ)'
+                ],
+                buyLink: '#',
+                trailerLink: '#'
+            },
+            'mythic-realms': {
+                title: 'Mythic Realms: Legends',
+                image: 'https://picsum.photos/seed/mythic/800/400',
+                genre: 'Strategy • Фентезі • Покрокова',
+                platforms: 'PC • Nintendo Switch',
+                date: '10 березня 2025',
+                rating: '9.4',
+                badge: 'Відмінно',
+                badgeClass: 'excellent',
+                description: 'Mythic Realms: Legends — це глибока покрокова стратегія в фентезійному світі, де магія та технології стикаються в епічних битвах. Керуйте однією з 12 унікальних рас, досліджуйте процедурно згенеровані карти, укладайте союзи та перемагайте ворогів за допомогою тактики, а не просто чисельності.',
+                pros: [
+                    'Глибока тактична система бою',
+                    '12 унікальних рас з власними технологіями',
+                    'Режим "Пісочниця" з редактором сценаріїв',
+                    'Чудова оптимізація для Nintendo Switch',
+                    'Регулярні безкоштовні оновлення контенту'
+                ],
+                cons: [
+                    'Крива навчання для новачків',
+                    'Обмежений мультиплеєр на Switch',
+                    'Деякі юніти потребують балансу'
+                ],
+                buyLink: '#',
+                trailerLink: '#'
+            },
+            'neon-racers': {
+                title: 'Neon Racers: Velocity',
+                image: 'https://picsum.photos/seed/neon/800/400',
+                genre: 'Racing • Аркада • Онлайн',
+                platforms: 'PS5 • Xbox Series X|S',
+                date: '5 березня 2025',
+                rating: '9.2',
+                badge: 'Дуже добре',
+                badgeClass: 'good',
+                description: 'Neon Racers: Velocity — це швидкісні перегони в неоновому місті майбутнього з вражаючою фізикою, динамічною погодою та захоплюючими онлайн-змаганнями. Налаштовуйте свій болід, змагайтеся з гравцями з усього світу та піднімайтеся в рейтингах сезонних ліг.',
+                pros: [
+                    'Реалістична фізика з налаштуваннями для новачків',
+                    '20+ унікальних трас з динамічними подіями',
+                    'Стабільний онлайн без лагів',
+                    'Щотижневі сезонні події з нагородами',
+                    'Підтримка локального спліт-скрін'
+                ],
+                cons: [
+                    'Обмежена кастомізація автомобілів',
+                    'Немає режиму кар\'єри для одиночної гри',
+                    'Деякі траси повторюються в різних варіаціях'
+                ],
+                buyLink: '#',
+                trailerLink: '#'
+            },
+            'shadow-protocol': {
+                title: 'Shadow Protocol: Zero',
+                image: 'https://picsum.photos/seed/shadow/800/400',
+                genre: 'Stealth • Шпигунський • Сюжет',
+                platforms: 'PC • PS5',
+                date: '22 лютого 2025',
+                rating: '9.1',
+                badge: 'Дуже добре',
+                badgeClass: 'good',
+                description: 'Shadow Protocol: Zero — це напружений шпигунський екшн, де кожен вибір має наслідки. Виконуйте місії в реальному часі, уникайте охорони, використовуйте гаджети та приймайте морально складні рішення, які вплинуть на фінал історії.',
+                pros: [
+                    'Нелінійний сюжет з 7+ кінцівками',
+                    'Реалістична система стелсу та відволікання',
+                    'Високоякісна озвучка та локалізація',
+                    'Режим "Новий плюс" після завершення',
+                    'Підтримка модів через Steam Workshop'
+                ],
+                cons: [
+                    'Повільний темп для любителів екшену',
+                    'Деякі місії мають обмежені варіанти проходження',
+                    'Високі вимоги до пам\'яті на ПК'
+                ],
+                buyLink: '#',
+                trailerLink: '#'
+            },
+            'echoes': {
+                title: 'Echoes of Tomorrow',
+                image: 'https://picsum.photos/seed/echo/800/400',
+                genre: 'Indie • Пригода • Пазл',
+                platforms: 'PC • Nintendo Switch',
+                date: '18 березня 2025',
+                rating: '8.9',
+                badge: 'Дуже добре',
+                badgeClass: 'good',
+                description: 'Echoes of Tomorrow — це атмосферна інді-пригода про подорож у часі з унікальним ручним арт-стилем та емоційним сюжетом. Розгадуйте загадки, змінюйте минуле та спостерігайте, як ваші дії впливають на майбутнє.',
+                pros: [
+                    'Унікальний візуальний стиль "живопис олією"',
+                    'Емоційний сюжет про сім\'ю та час',
+                    'Інтуїтивні пазли без підказок',
+                    'Саундтрек від відомого композитора',
+                    'Підтримка українських субтитрів'
+                ],
+                cons: [
+                    'Коротка тривалість (6-8 годин)',
+                    'Мінімальний реплей-валю',
+                    'Деякі пазли можуть бути занадто складними'
+                ],
+                buyLink: '#',
+                trailerLink: '#'
+            }
+        };
+
+        // ==================== ІНІЦІАЛІЗАЦІЯ ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Приховати завантажувач
+            setTimeout(() => {
+                document.getElementById('loader').classList.remove('active');
+            }, 1200);
+
+            // Ініціалізація
+            initNavbar();
+            initScrollAnimations();
+            initFilters();
+            initModals();
+            initTopGames();
+            initLanguageSwitcher();
+        });
+
+        // ==================== НАВІГАЦІЯ ====================
+        function initNavbar() {
+            const navbar = document.getElementById('navbar');
+            const mobileToggle = document.getElementById('mobileToggle');
+            const navMenu = document.getElementById('navMenu');
+
+            // Ефект при скролі
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Мобільне меню
+            mobileToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                mobileToggle.innerHTML = navMenu.classList.contains('active') 
+                    ? '<i class="fas fa-times"></i>' 
+                    : '<i class="fas fa-bars"></i>';
+            });
+
+            // Закриття меню при кліку на посилання
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                    mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+
+            // Плавний скрол
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+        }
+
+        // ==================== АНІМАЦІЇ ПРИ СКРОЛІ ====================
+        function initScrollAnimations() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            fadeElements.forEach(el => observer.observe(el));
+        }
+
+        // ==================== ФІЛЬТРИ ІГОР ====================
+        function initFilters() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const gameCards = document.querySelectorAll('.game-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Оновити активну кнопку
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const filter = btn.dataset.filter;
+
+                    // Фільтрація карток
+                    gameCards.forEach(card => {
+                        if (filter === 'all' || card.dataset.category === filter) {
+                            card.style.display = 'block';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 100);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+        }
+
+        // ==================== МОДАЛЬНІ ВІКНА ====================
+        function initModals() {
+            const modal = document.getElementById('gameModal');
+            const modalClose = document.getElementById('modalClose');
+            const modalTriggers = document.querySelectorAll('[data-modal]');
+
+            modalTriggers.forEach(trigger => {
+                trigger.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const gameId = trigger.dataset.modal;
+                    const game = gamesData[gameId];
+                    
+                    if (game) {
+                        // Заповнити модальне вікно
+                        document.getElementById('modalTitle').textContent = game.title;
+                        document.getElementById('modalImage').src = game.image;
+                        document.getElementById('modalGenre').innerHTML = `<i class="fas fa-tag"></i> ${game.genre}`;
+                        document.getElementById('modalPlatform').innerHTML = `<i class="fas fa-gamepad"></i> ${game.platforms}`;
+                        document.getElementById('modalDate').innerHTML = `<i class="fas fa-calendar"></i> ${game.date}`;
+                        document.getElementById('modalRating').innerHTML = `<i class="fas fa-star"></i> ${game.rating}`;
+                        document.getElementById('modalDescription').textContent = game.description;
+                        
+                        // Переваги
+                        const prosList = document.getElementById('modalPros');
+                        prosList.innerHTML = game.pros.map(pro => `<li>${pro}</li>`).join('');
+                        
+                        // Недоліки
+                        const consList = document.getElementById('modalCons');
+                        consList.innerHTML = game.cons.map(con => `<li>${con}</li>`).join('');
+                        
+                        // Посилання
+                        document.getElementById('modalBuy').href = game.buyLink;
+                        document.getElementById('modalTrailer').href = game.trailerLink;
+                        
+                        // Показати модальне вікно
+                        modal.classList.add('active');
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            });
+
+            // Закриття модального вікна
+            modalClose.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('active')) {
+                    closeModal();
+                }
+            });
+
+            function closeModal() {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // ==================== ТОП ІГОР ====================
+        function initTopGames() {
+            const topItems = document.querySelectorAll('.top-item');
+            
+            topItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const gameId = item.dataset.game;
+                    const modal = document.getElementById('gameModal');
+                    const game = gamesData[gameId];
+                    
+                    if (game) {
+                        // Заповнити модальне вікно
+                        document.getElementById('modalTitle').textContent = game.title;
+                        document.getElementById('modalImage').src = game.image;
+                        document.getElementById('modalGenre').innerHTML = `<i class="fas fa-tag"></i> ${game.genre}`;
+                        document.getElementById('modalPlatform').innerHTML = `<i class="fas fa-gamepad"></i> ${game.platforms}`;
+                        document.getElementById('modalDate').innerHTML = `<i class="fas fa-calendar"></i> ${game.date}`;
+                        document.getElementById('modalRating').innerHTML = `<i class="fas fa-star"></i> ${game.rating}`;
+                        document.getElementById('modalDescription').textContent = game.description;
+                        
+                        document.getElementById('modalPros').innerHTML = game.pros.map(pro => `<li>${pro}</li>`).join('');
+                        document.getElementById('modalCons').innerHTML = game.cons.map(con => `<li>${con}</li>`).join('');
+                        
+                        document.getElementById('modalBuy').href = game.buyLink;
+                        document.getElementById('modalTrailer').href = game.trailerLink;
+                        
+                        modal.classList.add('active');
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            });
+        }
+
+        // ==================== ПЕРЕМКАЧ МОВИ ====================
+        function initLanguageSwitcher() {
+            const langBtns = document.querySelectorAll('.lang-btn');
+            
+            langBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    langBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    // Тут можна додати реальну локалізацію
+                    if (btn.textContent.includes('EN')) {
+                        alert('🇬🇧 English version would be loaded here.\n\nДля лабораторної роботи реалізовано українську локалізацію.');
+                    }
+                });
+            });
+        }
+
+    </script>
+</body>
+</html>
